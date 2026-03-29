@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PropertyGuard Portal - Home</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+
+        
+        <div class="nav-container">
+            
+            <!-- ✅ Logo + Text -->
+            <div class="logo-container">
+                <a href="index.html" class="logo-link">
+                    <!-- Local logo image added here -->
+                    <img src="Untitled_design.png" class="logo-img">
+                    <span class="logo-text">Property<span>Guard</span></span>
+                </a>
+            </div>
+
+            <!-- Navigation Links -->
+            <div class="nav-links" id="navLinks">
+                <a href="#" onclick="showSection('home')"><i class="fas fa-home"></i> Home</a>
+                <a href="#" onclick="showSection('verify')"><i class="fas fa-check-circle"></i> Verify Property</a>
+                <a href="#"><i class="fas fa-user"></i> Account</a>
+                <a href="#" onclick="showTermsModal()">T&Cs</a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Home Section -->
+        <div id="home-section" class="page-section">
+            <div class="hero-banner">
+    <video autoplay muted loop playsinline class="bg-video">
+        <source src="backvideo.mp4" type="video/mp4">
+    </video>
+
+    <div class="hero-content">
+        <h2>Secure Your Future. Verify Before You Buy.</h2>
+        <p>Browse verified properties or use our quick verification tool.</p>
+        <button onclick="showSection('verify')">Start Verification Now</button>
+    </div>
+</div>
+
+<!--step section-->
+
+<div class="steps-section">
+    <h1>How Verification Works</h1>
+
+    <div class="steps-container">
+        
+        <div class="step-box">
+            <div class="step-number" id="step1">1</div>
+            <h3>Upload Property Details</h3>
+            
+            <p>Enter property address or upload documents.</p>
+        </div>
+
+        <div class="step-box">
+            <div class="step-number" id="step2">2</div>
+            <h3>Verification Process</h3>
+            <p>We check legal records, ownership and authenticity.</p>
+        </div>
+
+        <div class="step-box">
+            <div class="step-number" id="step3">3</div>
+            <h3>Get Verified Report</h3>
+            <p>Download your complete verification report.</p>
+        </div>
+
+    </div>
+    
+</div>
+
+
+            <div class="featured-section">
+            <h1>Featured Properties</h1>
+            <div class="property-grid">
+                <div class="property-card">
+                    <img src="https://legaldev.in/assets/img/services/property-verification.webp" alt="Property 1">
+                    <h4>Plot SVR12345</h4>
+                    <p>Noida, Sector 101</p>
+                    <span class="badge verified">Verified <i class="fas fa-check"></i></span>
+                </div>
+                <div class="property-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnna4hCDuBLFa9vdDT6TB5zv6YF0F52ttIKA&s" alt="Property 2">
+                    <h4>House SVR67890</h4>
+                    <p>Gurgaon, Phase 4</p>
+                    <span class="badge pending">Pending <i class="fas fa-clock"></i></span>
+                </div>
+                <div class="property-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3S9XnQvFBBA-fExna3pHrKiOyxSmtcYu4Bw&s" alt="Property 3">
+                    <h4>Land SVR00001</h4>
+                    <p>Mumbai, Bandra (Alert!)</p>
+                    <span class="badge fraud">Fraud Alert <i class="fas fa-exclamation-triangle"></i></span>
+                </div>
+            </div>
+        </div>
+        </div>
+
+        <!-- Verification Section -->
+        <div id="verify-section" class="page-section" style="display: none;">
+            <div class="card form-section">
+                <h2>Input Property Details for Verification</h2>
+                <label for="propertyId">Property Survey/ID Number:</label>
+                <input type="text" id="propertyId" placeholder="e.g., SVR12345" required>
+                <label for="userNameInput">Your understanding of the Owner's Name:</label>
+                <input type="text" id="userNameInput" placeholder="e.g., Anil Kumar">
+                <label for="userAddressInput">Your understanding of the Address:</label>
+                <input type="text" id="userAddressInput" placeholder="e.g., 101, Main Road, Noida">
+                <button onclick="verifyProperty()">Verify Details</button>
+            </div>
+
+            <div class="card results-section" id="resultsArea" style="display: none;">
+                <h3>Verification Results</h3>
+                <div id="statusMessage"></div>
+                <div id="propertyDetails"></div>
+                <div id="comparisonResults"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms & Conditions Modal -->
+    <div id="termsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeTermsModal()">&times;</span>
+            <h2>Terms and Conditions</h2>
+            <p><strong>1. Disclaimer of Liability:</strong> The data provided by PropertyGuard is sourced from simulated or publicly available government records. We strive for accuracy but do not guarantee completeness or timeliness. Final verification should always be done through legal professionals.</p>
+            <p><strong>2. Use of Service:</strong> This platform is for informational purposes only. Any reliance you place on such information is therefore strictly at your own risk.</p>
+            <p><strong>3. Fraud Alerts:</strong> Our fraud alerts are based on pattern analysis and known databases. The system may not detect all forms of fraud.</p>
+            <p>By using this service, you agree to these terms.</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-section">
+                <h4>About Us</h4>
+                <ul>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#" onclick="showTermsModal()">Terms & Conditions</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Security</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Help Center</h4>
+                <ul>
+                    <li><a href="#">Payments</a></li>
+                    <li><a href="#">Verification Process</a></li>
+                    <li><a href="#">Cancellation & Returns</a></li>
+                    <li><a href="#">FAQ</a></li>
+                </ul>
+            </div>
+            <div class="footer-section contact-info">
+                <h4>Contact Us</h4>
+                <p><i class="fas fa-map-marker-alt"></i> PropertyGuard HQ, Noida, UP, India</p>
+                <p><i class="fas fa-phone"></i> Call Us 24/7: +91 98765 43210</p>
+                <p><i class="fas fa-envelope"></i> Email: support@propertyguard.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 PropertyGuard. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
